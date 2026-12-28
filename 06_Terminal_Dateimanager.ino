@@ -183,9 +183,11 @@ void termExec(String cmd) {
   } else if (c == "ota") {
 #if ENABLE_WIFI && ENABLE_OTA
     termPrintf("ota: %s (%s)", otaStarted ? "ready" : "waiting for wifi", OTA_HOSTNAME);
-    if (WiFi.status() == WL_CONNECTED) termPrintf("radio web page: http://%s/  (user padd)", WiFi.localIP().toString().c_str());
 #else
     termAdd("ota: disabled");
+#endif
+#if ENABLE_WIFI
+    if (WiFi.status() == WL_CONNECTED) termPrintf("radio web page: http://%s/  (user padd)", WiFi.localIP().toString().c_str());
 #endif
   } else if (c == "time") {
     auto dt = M5.Rtc.getDateTime();

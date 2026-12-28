@@ -19,7 +19,7 @@
 #define ENABLE_WIFI  1
 #define ENABLE_JA_FONT 1   // japanische Schrift (efont) - bei Kompilierfehlern auf 0 setzen
 #define ENABLE_SINRIC 0   // Google-Home-Anbindung des Roten Alarms (Bibliothek SinricPro noetig); 0 = nur lokaler Alarm
-#define FW_VERSION "LCARS_PADD_V1"
+#define FW_VERSION "LCARS_PADD_V1.1"
 #define ENABLE_OTA 0                  // Update ueber WLAN: erst auf 1 setzen, wenn unten ein Passwort eingetragen ist
 #define OTA_HOSTNAME "tab5-padd"
 #define OTA_PASSWORD ""               // eigenes Passwort eintragen (nur noetig mit ENABLE_OTA 1)

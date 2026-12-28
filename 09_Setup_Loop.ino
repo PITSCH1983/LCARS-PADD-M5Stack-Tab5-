@@ -393,7 +393,7 @@ void drawNotifyList() {
   addBtn(CONT_X + 330, 618, 300, 48, tr("ZURUECK"), C_BLUE, ID_TOOLS);
 }
 
-#if ENABLE_WIFI && ENABLE_OTA
+#if ENABLE_WIFI
 // ---------- Webseite zum Bearbeiten der Radio-Favoriten (Browser: http://tab5-padd.local oder IP) ----------
 static WebServer* webSrv = nullptr;
 
@@ -560,9 +560,11 @@ void loop() {
   extrasTick();
   wifiWatch();
   ssTick();
-#if ENABLE_WIFI && ENABLE_OTA
+#if ENABLE_WIFI
+  #if ENABLE_OTA
   otaTick();
-  webTick();
+  #endif
+  webTick();          // Radio-Webseite und /notify (unabhaengig vom Update ueber WLAN)
 #endif
   static uint32_t lastHeapSave = 0;
   if (now - lastHeapSave > 300000UL) { lastHeapSave = now; saveMinHeap(); }
