@@ -1,0 +1,38 @@
+Zusatzprojekt: Tuerklingel mit D1 mini
+======================================
+
+ACHTUNG: Nur fuer Gongs mit Batterien (hier 2 x AA). Niemals an eine Klingel
+anschliessen, die am Stromnetz oder an einem Klingeltrafo haengt.
+
+TEILELISTE
+  1  D1 mini (ESP8266), Stiftleisten eingeloetet oder Draehte direkt geloetet
+  1  Widerstand 1 kOhm
+  1  Widerstand 10 bis 47 kOhm
+  2  Stueck duenne Litze
+  1  USB-Netzteil und passendes USB-Kabel
+  -  Loetkolben, Loetzinn, Schrumpfschlauch oder Isolierband
+  -  Gong mit Batterien und Lautsprecher (8 Ohm)
+  -  optional: SD-Karte im PADD mit /sounds/doorbell.wav (eigener Ton)
+
+VERDRAHTUNG (Bild: verdrahtung.png)
+  D1 mini D5  --- 1 kOhm --------- roter Draht am Gong-Lautsprecher
+  D1 mini D5  --- 10..47 kOhm ---- D1 mini GND
+  D1 mini GND -------------------- Minuspol der Gong-Batterien
+  Der Lautsprecher bleibt am Gong angeschlossen.
+
+AUFBAU
+  1. Batterien aus dem Gong nehmen, dann loeten. Nicht zu lange heizen.
+  2. Arduino IDE: ESP8266-Boardpaket installieren, Board
+     "LOLIN(WEMOS) D1 R2 & mini" waehlen.
+  3. Klingel_PADD.ino oeffnen, WLAN, PADD_IP und PADD_KEY eintragen, hochladen.
+  4. Nach dem Hochladen einmal Reset druecken.
+  5. Batterien einsetzen, klingeln. Am PADD erscheint "Tuerklingel".
+
+HANDY-MELDUNG (optional)
+  In NTFY_THEMA ein langes, zufaelliges Wort eintragen und in der App "ntfy"
+  dasselbe Thema abonnieren. Jeder, der das Wort kennt, kann mitlesen.
+
+EINSTELLEN
+  Fehlalarme: SCHWELLE erhoehen oder den grossen Widerstand kleiner waehlen.
+  Klingeln wird nicht erkannt: SCHWELLE senken. Die Messwerte zeigt der
+  Serial Monitor (115200 Baud).
