@@ -1,0 +1,78 @@
+LCARS PADD - Version 1
+======================
+Eine Firmware fuer den M5Stack Tab5 im Stil eines Star-Trek-PADD.
+Idee und Projekt: Pitsch83
+Sprachen: Deutsch, English, Japanisch.
+
+WAS KANN DAS PADD?
+  Uhr (auch Vollbild), Wecker, Timer, Radio-Wecker, Einschlaf-Timer
+  Internetradio mit 20 Plaetzen, MP3-Player, Audio-Spektrum
+  Wetter mit Ortssuche, Tricorder (Lagesensor), Energie-Anzeige
+  WLAN mit mehreren gespeicherten Netzen, WLAN-Sonar, Netzwerk-Check
+  Roter Alarm, waehlbare Toene, Erinnerungen, Meldungen vom Handy
+  Nachtmodus (von Hand oder nach Zeitplan)
+  Statusanzeige fuer Bambu-Lab-3D-Drucker (optional)
+  Dateimanager und Terminal
+
+INSTALLATION
+  1. Arduino IDE: M5Stack Board-Paket (getestet mit 3.3.10) installieren,
+     Board "M5Tab5" waehlen.
+  2. Bibliotheken: M5Unified, ESP8266Audio, ArduinoJson (Version 7).
+  3. LCARS_PADD_V1.ino oeffnen (alle Dateien im selben Ordner lassen).
+  4. Oben in der Datei WEB_PASSWORD und NOTIFY_KEY aendern.
+  5. Hochladen.
+  6. Am PADD: Reiter WLAN -> eigenes Netz waehlen. Reiter SYSTEM -> Sprache.
+     Reiter WETTER -> eigenen Ort suchen.
+
+SD-KARTE (empfohlen, FAT32)
+  /music    MP3-Dateien
+  /sounds   eigene Toene als WAV, z.B. notify.wav und doorbell.wav
+  /fonts    optional: Antonio-Bold-170.vlw und Antonio-Bold-42.vlw fuer die
+            Uhr-Schrift. Ohne diese Dateien nimmt das PADD eine Ersatzschrift.
+  Toene und Schriften sind nicht enthalten. Bitte keine geschuetzten
+  Original-Toene weitergeben.
+
+RADIOSENDER HINZUFUEGEN (die 20 Plaetze sind anfangs leer)
+  A) Im Browser (empfohlen): PADD und Rechner/Handy im selben WLAN.
+     IP-Adresse des PADD eingeben (steht im Reiter WLAN), Benutzer "padd",
+     Passwort = WEB_PASSWORD. Name und Adresse eintragen, SPEICHERN.
+  B) Am PADD: Reiter RADIO -> BEARBEITEN -> Platz antippen, Name, Adresse.
+  C) SD-Karte: Datei radio.txt, je Zeile Name|Adresse, dann im Terminal
+     "radio import".
+  Nur MP3-Streams mit http://. Tipp: Bei https:// hilft oft, das "s"
+  wegzulassen (klappt nicht bei jedem Sender).
+
+NACHTMODUS
+  WERKZEUGE -> NACHTMODUS: AUS, AN oder ZEITPLAN, Beginn, Ende, Helligkeit.
+
+3D-DRUCKER (nur Bambu Lab, optional)
+  Am Drucker den LAN-Zugang einschalten. Im PADD unter WERKZEUGE -> DRUCKER
+  IP-Adresse, Seriennummer und Zugangscode eintippen. Mit NAME bekommt der
+  Drucker eine eigene Bezeichnung.
+  Nur im Heimnetz, nur Anzeige (keine Steuerung, kein Kamerabild). Getestet
+  nur mit dem A1. Inoffiziell, nicht von Bambu Lab unterstuetzt. Der Code
+  wird im Geraet gespeichert.
+
+OPTIONAL
+  Tuerklingel mit D1 mini: Ordner extras/Klingel_PADD (Anleitung KLINGEL.txt).
+  Handy-Meldungen: mit Tasker oder MacroDroid an
+    http://PADD-IP/notify?key=NOTIFY_KEY&app=APP&title=TITEL&text=TEXT
+  Roter Alarm per Google Home: ENABLE_SINRIC 1, Bibliothek SinricPro,
+    eigene Schluessel in RedAlert.h eintragen.
+  Update ueber WLAN: erst OTA_PASSWORD setzen, dann ENABLE_OTA 1.
+
+BEKANNTE EINSCHRAENKUNGEN
+  Die Kamera ist noch nicht eingebaut.
+  Der Antennen-Schalter (intern/extern) ist ungetestet.
+  Die Webseite und die Meldungen sind nicht verschluesselt: nur im eigenen
+  Netz verwenden.
+
+LIZENZ UND HINWEISE
+  Idee und Projekt: Pitsch83
+  Copyright (C) 2026 Pitsch83
+  Lizenz: GPL-3.0 (siehe Datei LICENSE). Jeder darf den Code nutzen, aendern
+  und weitergeben; Weitergaben bleiben unter GPL-3.0, mit Quelltext und
+  Namensnennung. Ohne jede Gewaehrleistung.
+  Entstanden mit Hilfe von Claude (Anthropic).
+  Privates Fan-Projekt ohne Verbindung zu den Rechteinhabern von Star Trek.
+  Namen und Look gehoeren ihren Inhabern.
